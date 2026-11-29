@@ -27,6 +27,10 @@ ul{list-style:none;padding:0;margin:26px auto 0;max-width:340px;text-align:left;
 li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.4}
 li b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:13px;display:grid;place-items:center;margin-top:1px}
 .btn{display:block;width:100%;max-width:340px;margin:32px auto 0;padding:17px 20px;border-radius:16px;background:var(--accent);color:#1A1406;font-size:17px;font-weight:700;text-decoration:none}
+.code{margin:22px auto 0;max-width:340px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1.5px dashed var(--accent);border-radius:14px}
+.code span{font:700 24px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em}
+.code button{border:0;border-radius:10px;padding:9px 12px;background:var(--accent);color:var(--bg);font-weight:700;font-size:14px}
+.note{margin:14px auto 0;max-width:340px;font-size:12.5px;line-height:1.45;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -35,8 +39,10 @@ li b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent)
   <p class="eyebrow" id="eyebrow">Welcome to CrewJournal</p>
   <h1 id="title">3 months free</h1>
   <p class="lead" id="lead"></p>
+  <div class="code" id="code" hidden><span id="codetxt"></span><button id="copy" type="button">Copy</button></div>
   <ul id="list"></ul>
   <a class="btn" id="go" href="https://crewjournal.com/"></a>
+  <p class="note" id="note" hidden></p>
 </main>
 <script>
 (function () {
@@ -50,14 +56,26 @@ li b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent)
   var android = /Android/i.test(ua);
   var de = /^de\b/i.test(navigator.language || '');
   var t = TEXT[de ? 'de' : 'en'];
-  // The 3-month code only exists in the App Store; on Android the normal free start applies.
-  var ANDROID = {"en": {"title": "10 trips free", "lead": "Get CrewJournal on Google Play. Your first 10 trips are free, no card needed.", "cta": "Get it on Google Play"}, "de": {"title": "10 Rotationen gratis", "lead": "Lade CrewJournal bei Google Play. Deine ersten 10 Rotationen sind gratis, ohne Karte.", "cta": "Bei Google Play laden"}};
-  if (android) { var x = ANDROID[de ? 'de' : 'en']; t = { lead: x.lead, b: t.b, cta: x.cta, title: x.title }; }
+  // Android: the App Store offer link does not exist on Google Play. With PLAY_CODE set (custom promo code in the
+  // Play Console, 3-month free trial, new subscribers only) the page shows the code and how to redeem it in the app.
+  var PLAY_CODE = "";
+  var ANDROID = {"en": {"lead": "Your gift: CrewJournal Pro free for 3 months. Redeem the code below when you subscribe.", "steps": ["Get CrewJournal from Google Play.", "In the app tap “Get CrewJournal Pro” and choose a plan.", "In the Google Play window tap the payment method, then “Redeem code”, and enter the code."], "cta": "Get it on Google Play", "copy": "Copy", "copied": "Copied", "note": "For new subscribers. After 3 months the subscription continues unless you cancel, anytime in the Play Store under Subscriptions."}, "de": {"lead": "Dein Geschenk: CrewJournal Pro 3 Monate gratis. Den Code unten löst du beim Abschließen ein.", "steps": ["CrewJournal bei Google Play laden.", "In der App auf „CrewJournal Pro holen“ tippen und ein Abo wählen.", "Im Google-Play-Fenster auf die Zahlungsart tippen, dann „Code einlösen“ und den Code eingeben."], "cta": "Bei Google Play laden", "copy": "Kopieren", "copied": "Kopiert", "note": "Für neue Abonnent:innen. Nach 3 Monaten läuft das Abo weiter, außer du kündigst – jederzeit im Play Store unter Abos."}};
+  var NOCODE = {"en": {"title": "10 trips free", "lead": "Get CrewJournal on Google Play. Your first 10 trips are free, no card needed."}, "de": {"title": "10 Rotationen gratis", "lead": "Lade CrewJournal bei Google Play. Deine ersten 10 Rotationen sind gratis, ohne Karte."}};
+  var steps = null;
+  if (android) { var x = ANDROID[de ? 'de' : 'en'];
+    if (PLAY_CODE) { t = { lead: x.lead, b: x.steps, cta: x.cta }; steps = x; }
+    else { var y = NOCODE[de ? 'de' : 'en']; t = { lead: y.lead, b: t.b, cta: x.cta, title: y.title }; } }
   if (de) { document.documentElement.lang = 'de'; document.title = 'CrewJournal – 3 Monate gratis';
     document.getElementById('eyebrow').textContent = 'Willkommen bei CrewJournal'; document.getElementById('title').textContent = '3 Monate gratis'; }
   if (t.title) { document.getElementById('title').textContent = t.title; document.title = document.title.replace(/–.*/, '– ' + t.title); }
   document.getElementById('lead').textContent = t.lead;
-  document.getElementById('list').innerHTML = t.b.map(function (x) { return '<li><b>✓</b><span></span></li>'; }).join('');
+  document.getElementById('list').innerHTML = t.b.map(function (x, i) { return '<li><b>' + (steps ? i + 1 : '✓') + '</b><span></span></li>'; }).join('');
+  if (steps) {
+    var box = document.getElementById('code'), btn = document.getElementById('copy');
+    document.getElementById('codetxt').textContent = PLAY_CODE; btn.textContent = steps.copy; box.hidden = false;
+    btn.onclick = function () { try { navigator.clipboard.writeText(PLAY_CODE).then(function () { btn.textContent = steps.copied; }); } catch (e) {} };
+    var n = document.getElementById('note'); n.textContent = steps.note; n.hidden = false;
+  }
   [].forEach.call(document.querySelectorAll('#list span'), function (s, i) { s.textContent = t.b[i]; });
   var go = document.getElementById('go');
   go.textContent = t.cta;
