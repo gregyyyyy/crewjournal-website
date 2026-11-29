@@ -8,7 +8,7 @@
 <title>CrewJournal – 3 months free</title>
 <meta property="og:title" content="CrewJournal – 3 months free">
 <meta property="og:image" content="https://crewjournal.com/assets/og.png">
-<!-- Business-card QR code (crewjournal.com/card). Not linked anywhere on the website.
+<!-- Business-card QR code (crewjournal.com/welcome). Not linked anywhere on the website.
      Same page for all three crew apps (CrewLoops, CrewJournal, CrewDreams): first this "3 months free" screen, then the store.
      OFFER: App Store offer code link (CREWCARD); empty = no code, the button opens the App Store page.
      To change or end the offer, only change OFFER here; the printed cards keep working. -->
@@ -42,7 +42,7 @@ li b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent)
 (function () {
   var OFFER = "https://apps.apple.com/redeem?ctx=offercodes&id=6827171140&code=CREWCARD";
   var APP_STORE = "https://apps.apple.com/app/id6827171140";
-  var PLAY_STORE = "";    // once live on Google Play
+  var PLAY_STORE = "https://play.google.com/store/apps/details?id=com.crewjournal.app";
   var SITE = 'https://crewjournal.com/';
   var TEXT = {"en": {"lead": "CrewJournal Pro is yours for 3 months: as many trips as you like.", "b": ["Your logbook from a screenshot", "Every flight, every crew", "Encrypted, readable only by you"], "cta": "Activate 3 months free", "note": "Apple then shows the offer, just confirm it. For new subscribers. After 3 months the subscription continues unless you cancel, anytime in your Apple ID settings."}, "de": {"lead": "CrewJournal Pro gehört 3 Monate dir: so viele Rotationen, wie du willst.", "b": ["Dein Logbuch aus einem Screenshot", "Jeder Flug, jede Crew", "Verschlüsselt, lesbar nur für dich"], "cta": "3 Monate gratis aktivieren", "note": "Apple zeigt dann das Angebot, einfach bestätigen. Für neue Abonnent:innen. Nach 3 Monaten läuft das Abo weiter, außer du kündigst – jederzeit in den Einstellungen deiner Apple-ID."}};
   var ua = navigator.userAgent || '';
@@ -50,8 +50,12 @@ li b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent)
   var android = /Android/i.test(ua);
   var de = /^de\b/i.test(navigator.language || '');
   var t = TEXT[de ? 'de' : 'en'];
+  // The 3-month code only exists in the App Store; on Android the normal free start applies.
+  var ANDROID = {"en": {"title": "10 trips free", "lead": "Get CrewJournal on Google Play. Your first 10 trips are free, no card needed.", "cta": "Get it on Google Play"}, "de": {"title": "10 Rotationen gratis", "lead": "Lade CrewJournal bei Google Play. Deine ersten 10 Rotationen sind gratis, ohne Karte.", "cta": "Bei Google Play laden"}};
+  if (android) { var x = ANDROID[de ? 'de' : 'en']; t = { lead: x.lead, b: t.b, cta: x.cta, title: x.title }; }
   if (de) { document.documentElement.lang = 'de'; document.title = 'CrewJournal – 3 Monate gratis';
     document.getElementById('eyebrow').textContent = 'Willkommen bei CrewJournal'; document.getElementById('title').textContent = '3 Monate gratis'; }
+  if (t.title) { document.getElementById('title').textContent = t.title; document.title = document.title.replace(/–.*/, '– ' + t.title); }
   document.getElementById('lead').textContent = t.lead;
   document.getElementById('list').innerHTML = t.b.map(function (x) { return '<li><b>✓</b><span></span></li>'; }).join('');
   [].forEach.call(document.querySelectorAll('#list span'), function (s, i) { s.textContent = t.b[i]; });
