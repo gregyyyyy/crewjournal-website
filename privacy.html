@@ -34,7 +34,7 @@
 <!-- ======================= ENGLISH ======================= -->
 <article lang="en">
   <h1>Privacy policy</h1>
-  <p class="updated">Last updated: 29 October 2026</p>
+  <p class="updated">Last updated: 30 November 2026</p>
 
   <p>CrewJournal is a personal flight logbook for airline crews. This policy explains which data the CrewJournal app and this website process, why, and what your rights are. In short: your logbook is visible only to you, nothing is sold or shared for advertising, and you can delete everything at any time.</p>
 
@@ -51,18 +51,20 @@
       <tr><td>End-to-end encryption</td><td>Your profile, trips, crew lists and remarks are encrypted on your device (XChaCha20-Poly1305) before they are sent to our database. The key is created on your device and is stored with us only in encrypted form – unlocked by your passkey (Face ID / fingerprint) or your optional backup password, which we never receive. We therefore cannot read your logbook. Readable for us: your e-mail address, the dates of your trips and how many trips and remarks you have. On your device, the key is kept in the secure key store and an encrypted copy of your logbook is saved for offline use; both are removed when you sign out.</td></tr>
       <tr><td>Crew lists: names, crew codes and ranks of other crew members, as shown in your own roster. Staff numbers are not stored.</td><td>So you can look up who you have flown with. Crew lists are stored only in your account and are never shown to anyone else or matched across users.</td></tr>
       <tr><td>Number of scans per day</td><td>To protect the reading service from misuse (daily limit).</td></tr>
+      <tr><td>Subscription status: whether CrewJournal Pro is active, until when, and which product</td><td>To unlock more than 10 trips. We never see your payment details; Apple or Google handle the payment.</td></tr>
       <tr><td>Remarks you write about crew members</td><td>Your personal notes. They are stored only in your account and never shown to anyone else.</td></tr>
     </tbody>
   </table>
   <p>The legal basis is the performance of our agreement with you when you use the app (Art. 6(1)(b) GDPR). Crew lists of colleagues are processed on the basis of our and your legitimate interest in keeping a complete personal logbook (Art. 6(1)(f) GDPR); they never leave your account.</p>
 
   <h2>Screenshots and PDFs</h2>
-  <p>When you add a trip, the screenshots or PDF you select are sent encrypted to our reading service. It uses <strong>Claude</strong>, an AI model by <strong>Anthropic PBC</strong> (USA), to recognise flights and crew and returns the result to your device. CrewJournal does not store the images. Anthropic processes them on our behalf only to provide the result and does not use them to train its models. Please only add documents that belong to you.</p>
+  <p>When you add a trip, the screenshots or PDF you select are sent encrypted to our reading service. It uses <strong>Claude</strong>, an AI model by <strong>Anthropic PBC</strong> (USA), to recognise flights and crew and returns the result to your device. CrewJournal does not store the images. Anthropic processes them on our behalf only to provide the result, does not use them to train its models and deletes them within 30 days. Please only add documents that belong to you.</p>
 
   <h2>Service providers</h2>
   <ul>
     <li><strong>Supabase</strong> (Supabase Inc.) – database, sign-in and the reading service. Your data is stored in the EU (Ireland).</li>
     <li><strong>Anthropic</strong> (Anthropic PBC, USA) – reading screenshots and PDFs, see above.</li>
+    <li><strong>RevenueCat</strong> (RevenueCat Inc., USA) – manages subscriptions and purchases. It receives your user ID (a random identifier), your purchases from the App Store or Google Play and technical data such as your IP address and app version – not your name, your e-mail address or your logbook.</li>
     <li><strong>Expo</strong> (650 Industries Inc., USA) – delivers app updates. When the app checks for an update, Expo receives technical data such as your IP address and app version.</li>
     <li><strong>Apple</strong> – Sign in with Apple and distribution through the App Store and TestFlight, under Apple’s own privacy policy.</li>
     <li><strong>Google</strong> – Sign in with Google and distribution through Google Play, under Google’s own privacy policy.</li>
@@ -78,7 +80,7 @@
   </ul>
 
   <h2 id="delete">How long data is kept and how to delete it</h2>
-  <p>Your data is kept as long as you have an account. In the app, <strong>Profile › Delete account and all data</strong> deletes your account, profile, trips and scan counts immediately and permanently, on all devices. You can also ask us by e-mail to do this for you.</p>
+  <p>Your data is kept as long as you have an account. In the app, <strong>Profile › Delete account and all data</strong> deletes your account, profile, trips, remarks, scan counts and subscription status immediately and permanently, on all devices. A running subscription is not cancelled by this: cancel it in your Apple ID settings or in Google Play. The purchase record stays with Apple or Google and, without a link to your name, with RevenueCat. You can also ask us by e-mail to do this for you.</p>
 
   <h2>Your rights</h2>
   <p>You have the right to access, rectify, delete and port your data, to restrict or object to its processing, and to complain to a supervisory authority – in Austria the Datenschutzbehörde (<a href="https://www.dsb.gv.at" rel="noopener">dsb.gv.at</a>). To exercise your rights, write to <a href="mailto:hello@crewjournal.com">hello@crewjournal.com</a>.</p>
@@ -93,7 +95,7 @@
 <!-- ======================= DEUTSCH ======================= -->
 <article lang="de">
   <h1>Datenschutz&shy;erklärung</h1>
-  <p class="updated">Stand: 29. Oktober 2026</p>
+  <p class="updated">Stand: 30. November 2026</p>
 
   <p>CrewJournal ist ein persönliches Flugbuch für Airline-Crews. Diese Erklärung beschreibt, welche Daten die CrewJournal-App und diese Website verarbeiten, wozu, und welche Rechte du hast. Kurz gesagt: Dein Logbuch ist nur für dich sichtbar, nichts wird verkauft oder für Werbung weitergegeben, und du kannst jederzeit alles löschen.</p>
 
@@ -110,18 +112,20 @@
       <tr><td>Ende-zu-Ende-Verschlüsselung</td><td>Profil, Rotationen, Crewlisten und Remarks werden auf deinem Gerät verschlüsselt (XChaCha20-Poly1305), bevor sie an unsere Datenbank gehen. Der Schlüssel entsteht auf deinem Gerät und liegt bei uns nur verschlüsselt – geöffnet mit deinem Passkey (Face ID / Fingerabdruck) oder deinem optionalen Reserve-Passwort, das wir nie erhalten. Wir können dein Logbuch deshalb nicht lesen. Für uns lesbar sind deine E-Mail-Adresse, die Daten deiner Rotationen und die Anzahl deiner Rotationen und Remarks. Auf deinem Gerät liegt der Schlüssel im sicheren Schlüsselspeicher und eine verschlüsselte Kopie deines Logbuchs für die Offline-Nutzung; beides wird beim Abmelden entfernt.</td></tr>
       <tr><td>Crewlisten: Namen, Crew-Codes und Ränge anderer Crewmitglieder, wie sie in deinem eigenen Dienstplan stehen. Personalnummern werden nicht gespeichert.</td><td>Damit du nachsehen kannst, mit wem du geflogen bist. Crewlisten werden nur in deinem Konto gespeichert, niemandem sonst angezeigt und nicht zwischen Nutzern abgeglichen.</td></tr>
       <tr><td>Anzahl Scans pro Tag</td><td>Zum Schutz des Lesedienstes vor Missbrauch (Tageslimit).</td></tr>
+      <tr><td>Abo-Status: ob CrewJournal Pro aktiv ist, bis wann und mit welchem Produkt</td><td>Um mehr als 10 Rotationen freizuschalten. Deine Zahlungsdaten sehen wir nie; die Zahlung wickeln Apple oder Google ab.</td></tr>
       <tr><td>Remarks, die du zu Crewmitgliedern schreibst</td><td>Deine persönlichen Notizen. Sie werden nur in deinem Konto gespeichert und niemandem sonst angezeigt.</td></tr>
     </tbody>
   </table>
   <p>Rechtsgrundlage ist die Erfüllung unserer Vereinbarung mit dir, wenn du die App nutzt (Art. 6 Abs. 1 lit. b DSGVO). Crewlisten von Kolleginnen und Kollegen werden auf Grundlage des berechtigten Interesses an einem vollständigen persönlichen Logbuch verarbeitet (Art. 6 Abs. 1 lit. f DSGVO); sie verlassen dein Konto nie.</p>
 
   <h2>Screenshots und PDFs</h2>
-  <p>Wenn du eine Rotation hinzufügst, werden die ausgewählten Screenshots oder das PDF verschlüsselt an unseren Lesedienst geschickt. Dieser nutzt <strong>Claude</strong>, ein KI-Modell von <strong>Anthropic PBC</strong> (USA), um Flüge und Crew zu erkennen, und schickt das Ergebnis an dein Gerät zurück. CrewJournal speichert die Bilder nicht. Anthropic verarbeitet sie in unserem Auftrag nur, um das Ergebnis zu liefern, und verwendet sie nicht zum Trainieren seiner Modelle. Bitte füge nur Dokumente hinzu, die dir gehören.</p>
+  <p>Wenn du eine Rotation hinzufügst, werden die ausgewählten Screenshots oder das PDF verschlüsselt an unseren Lesedienst geschickt. Dieser nutzt <strong>Claude</strong>, ein KI-Modell von <strong>Anthropic PBC</strong> (USA), um Flüge und Crew zu erkennen, und schickt das Ergebnis an dein Gerät zurück. CrewJournal speichert die Bilder nicht. Anthropic verarbeitet sie in unserem Auftrag nur, um das Ergebnis zu liefern, verwendet sie nicht zum Trainieren seiner Modelle und löscht sie innerhalb von 30 Tagen. Bitte füge nur Dokumente hinzu, die dir gehören.</p>
 
   <h2>Dienstleister</h2>
   <ul>
     <li><strong>Supabase</strong> (Supabase Inc.) – Datenbank, Anmeldung und Lesedienst. Deine Daten liegen in der EU (Irland).</li>
     <li><strong>Anthropic</strong> (Anthropic PBC, USA) – Lesen von Screenshots und PDFs, siehe oben.</li>
+    <li><strong>RevenueCat</strong> (RevenueCat Inc., USA) – verwaltet Abos und Käufe. Der Dienst erhält deine Nutzer-ID (eine zufällige Kennung), deine Käufe aus dem App Store bzw. von Google Play und technische Daten wie IP-Adresse und App-Version – nicht deinen Namen, deine E-Mail-Adresse oder dein Logbuch.</li>
     <li><strong>Expo</strong> (650 Industries Inc., USA) – liefert App-Updates aus. Wenn die App nach Updates sucht, erhält Expo technische Daten wie IP-Adresse und App-Version.</li>
     <li><strong>Apple</strong> – „Mit Apple anmelden“ sowie Vertrieb über App Store und TestFlight, nach Apples eigener Datenschutzerklärung.</li>
     <li><strong>Google</strong> – „Mit Google anmelden“ sowie Vertrieb über Google Play, nach Googles eigener Datenschutzerklärung.</li>
@@ -137,7 +141,7 @@
   </ul>
 
   <h2 id="loeschen">Speicherdauer und Löschen</h2>
-  <p>Deine Daten werden gespeichert, solange du ein Konto hast. In der App löscht <strong>Profil › Konto und alle Daten löschen</strong> dein Konto, Profil, alle Rotationen und Scan-Zähler sofort und endgültig, auf allen Geräten. Du kannst uns auch per E-Mail bitten, das für dich zu erledigen.</p>
+  <p>Deine Daten werden gespeichert, solange du ein Konto hast. In der App löscht <strong>Profil › Konto und alle Daten löschen</strong> dein Konto, Profil, alle Rotationen, Remarks, Scan-Zähler und den Abo-Status sofort und endgültig, auf allen Geräten. Ein laufendes Abo endet dadurch nicht: Kündige es in den Einstellungen deiner Apple-ID bzw. in Google Play. Der Kaufbeleg bleibt bei Apple bzw. Google und, ohne Bezug zu deinem Namen, bei RevenueCat gespeichert. Du kannst uns auch per E-Mail bitten, das für dich zu erledigen.</p>
 
   <h2>Deine Rechte</h2>
   <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung und Datenübertragbarkeit, auf Einschränkung der Verarbeitung und Widerspruch sowie auf Beschwerde bei einer Aufsichtsbehörde – in Österreich bei der Datenschutzbehörde (<a href="https://www.dsb.gv.at" rel="noopener">dsb.gv.at</a>). Schreib uns dafür an <a href="mailto:hello@crewjournal.com">hello@crewjournal.com</a>.</p>
