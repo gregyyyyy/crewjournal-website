@@ -79,9 +79,9 @@
     <div class="phone reveal" role="img" aria-label="CrewJournal overview screen">
       <div class="screen">
         <div class="island"></div>
-        <div class="s-head"><b><span lang="en">Overview</span><span lang="de">Übersicht</span></b><span class="s-plus">＋</span></div>
+        <div class="s-head"><b><span lang="en">Overview</span><span lang="de">Übersicht</span></b><span class="s-plus" aria-hidden="true"></span></div>
         <div class="s-body">
-          <div class="chips"><span class="chip"><span lang="en">Month</span><span lang="de">Monat</span></span><span class="chip on">2026</span><span class="chip"><span lang="en">All</span><span lang="de">Alle</span></span></div>
+          <div class="chips"><span class="chip"><span lang="en">This month</span><span lang="de">Dieser Monat</span></span><span class="chip on"><span lang="en">This year</span><span lang="de">Dieses Jahr</span></span><span class="chip"><span lang="en">Last year</span><span lang="de">Letztes Jahr</span></span><span class="chip"><span lang="en">12 months</span><span lang="de">12 Monate</span></span></div>
           <div class="kpis">
             <div class="card"><div class="k-label"><span lang="en">Block time</span><span lang="de">Blockzeit</span></div><div class="k-val amber">684:20</div></div>
             <div class="card"><div class="k-label"><span lang="en">Flights</span><span lang="de">Flüge</span></div><div class="k-val">68</div></div>
@@ -93,21 +93,23 @@
           </div>
           <div class="card rows">
             <div class="k-label" style="margin-bottom:4px"><span lang="en">Most frequent crew</span><span lang="de">Häufigste Crew</span></div>
-            <div class="r"><b>Sara Brunner <i class="rmk">RMK</i></b><span>9</span></div>
-            <div class="r"><b>Luc Dubois</b><span>7</span></div>
-            <div class="r"><b>Marco Rossi</b><span>6</span></div>
+            <div class="r bar"><b>Sara Brunner <i class="rmk">RMK</i></b><u><i style="width:100%"></i></u><span>9</span></div>
+            <div class="r bar"><b>Luc Dubois</b><u><i style="width:78%"></i></u><span>7</span></div>
+            <div class="r bar"><b>Marco Rossi</b><u><i style="width:67%"></i></u><span>6</span></div>
           </div>
           <div class="card rows">
             <div class="k-label" style="margin-bottom:4px">Facts &amp; Figures</div>
-            <div class="r"><span><span lang="en">Top layover</span><span lang="de">Häufigstes Layover</span></span><b class="mono">HKG</b></div>
-            <div class="r"><span><span lang="en">Longest flight</span><span lang="de">Längster Flug</span></span><b class="mono">13:05</b></div>
+            <div class="facts">
+              <div><small><span lang="en">Top layover</span><span lang="de">Häufigstes Layover</span></small><b class="mono">HKG</b></div>
+              <div><small><span lang="en">Longest flight</span><span lang="de">Längster Flug</span></small><b class="mono">13:05</b></div>
+            </div>
           </div>
         </div>
         <div class="tabbar">
-          <span class="on"><em>▥</em><span lang="en">Overview</span><span lang="de">Übersicht</span></span>
-          <span><em>✈︎</em><span lang="en">Trips</span><span lang="de">Rotationen</span></span>
-          <span><em>☺︎</em>Crew</span>
-          <span><em>◎</em><span lang="en">Profile</span><span lang="de">Profil</span></span>
+          <span class="on"><svg viewBox="0 0 26 24" aria-hidden="true"><rect x="4" y="12" width="5" height="9" rx="1.5" fill="currentColor"/><rect x="10.5" y="5" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="17" y="9" width="5" height="12" rx="1.5" fill="currentColor"/></svg><span lang="en">Overview</span><span lang="de">Übersicht</span></span>
+          <span><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="20" cy="7" r="3"/><path d="M8.5 15 17.5 9"/></svg><span lang="en">Trips</span><span lang="de">Rotationen</span></span>
+          <span><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="15.5" cy="8" r="3.2"/><path d="M9 21v-1.5a6.5 6.5 0 0 1 13 0V21"/><g opacity=".55"><circle cx="8" cy="9.5" r="2.6"/><path d="M3 21v-1a5 5 0 0 1 4.5-5"/></g></svg>Crew</span>
+          <span><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="8" r="3.6"/><path d="M5.5 21v-1.5a7.5 7.5 0 0 1 15 0V21"/></svg><span lang="en">Profile</span><span lang="de">Profil</span></span>
         </div>
       </div>
     </div>
