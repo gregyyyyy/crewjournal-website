@@ -36,6 +36,8 @@
         ps[k].textContent = ps[k].getAttribute('lang') === 'de'
           ? p.de[0] + ' im Monat oder ' + p.de[1] + ' im Jahr'
           : p.en[0] + ' a month or ' + p.en[1] + ' a year';
+        // keep amount and currency on one line
+        ps[k].textContent = ps[k].textContent.replace(/(\d) (€|\$)/g, '$1\u00a0$2').replace(/CHF /g, 'CHF\u00a0');
       }
       var notes = document.querySelectorAll('.price-note');
       for (var n = 0; n < notes.length; n++) notes[n].style.display = 'none';
