@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0C0F14">
-<title>CrewJournal – 3 months free</title>
+<title>CrewJournal</title>
 <meta property="og:title" content="CrewJournal – 3 months free">
 <meta property="og:image" content="https://crewjournal.com/assets/og.png">
 <!-- Business-card QR code (crewjournal.com/welcome). Not linked anywhere on the website.
@@ -33,6 +33,10 @@ li b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent)
 .code button{border:0;border-radius:10px;padding:9px 12px;background:var(--accent);color:var(--bg);font-weight:700;font-size:14px}
 .note{margin:14px auto 0;max-width:340px;font-size:12.5px;line-height:1.45;color:var(--muted)}
 </style>
+<link rel="icon" href="/favicon.png?v=4" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon.ico?v=4" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+<link rel="manifest" href="/site.webmanifest?v=4">
 </head>
 <body>
 <main>
@@ -66,9 +70,9 @@ li b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent)
   if (android) { var x = ANDROID[de ? 'de' : 'en'];
     if (PLAY_CODE) { t = { lead: x.lead, b: x.steps, cta: x.cta }; steps = x; }
     else { var y = NOCODE[de ? 'de' : 'en']; t = { lead: y.lead, b: t.b, cta: x.cta, title: y.title }; } }
-  if (de) { document.documentElement.lang = 'de'; document.title = 'CrewJournal – 3 Monate gratis';
+  if (de) { document.documentElement.lang = 'de'; document.title = 'CrewJournal';
     document.getElementById('eyebrow').textContent = 'Willkommen bei CrewJournal'; document.getElementById('title').textContent = '3 Monate gratis'; }
-  if (t.title) { document.getElementById('title').textContent = t.title; document.title = document.title.replace(/–.*/, '– ' + t.title); }
+  if (t.title) { document.getElementById('title').textContent = t.title;  }
   document.getElementById('lead').textContent = t.lead;
   document.getElementById('list').innerHTML = t.b.map(function (x, i) { return '<li><b>' + (steps ? i + 1 : '✓') + '</b><span></span></li>'; }).join('');
   if (steps) {
